@@ -42,14 +42,14 @@
   .head { display: flex; flex-direction: column; gap: 3mm; }
   .head h2 { font-size: 30pt; }
   .head p { font-size: 11pt; color: var(--muted); line-height: 1.5; max-width: 165mm; }
-  .access { display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; }
+  .access { text-decoration: none; color: inherit; display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; }
   .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; text-decoration: none; padding: 5mm; border-radius: 4mm; color: #04202c; font-weight: 800; font-size: 13pt; letter-spacing: .02em;
     background: linear-gradient(100deg, var(--accent-2), var(--accent)); box-shadow: 0 1.6mm 0 #1b4f80, 0 5mm 12mm rgba(79,143,220,.4); }
   .green .btn { background: linear-gradient(100deg, var(--emerald), #6fe3b4); box-shadow: 0 1.6mm 0 #116845, 0 5mm 12mm rgba(47,208,138,.35); }
   .btn small { font-size: 8.5pt; font-weight: 600; opacity: .8; letter-spacing: 0; }
   .url { font-size: 9pt; color: var(--muted); margin-top: 2mm; text-align: center; }
-  .url a { color: var(--accent-2); }
-  .green .url a { color: var(--emerald); }
+  .url { color: var(--accent-2) !important; text-decoration: underline; }
+  .green .url { color: var(--emerald) !important; }
   .qr { background: #fff; border-radius: 3mm; padding: 2mm; text-align: center; }
   .qr img { width: 100%; display: block; }
   .qr span { font-size: 7pt; font-weight: 700; color: #070d17; }
@@ -111,13 +111,13 @@
     <h2 class="display">Calculadora de <span class="grad">Importação</span></h2>
     <p>Antes de fechar o pedido, descubra quanto ele vai custar de verdade quando chegar na sua mão, com todos os impostos, para todos os estados do Brasil.</p>
   </div>
-  <div class="access">
+  <a class="access" href="https://davidseller.com.br/calculadora-importacao/">
     <div>
-      <a class="btn" href="https://davidseller.com.br/calculadora-importacao/">ABRIR A CALCULADORA DE IMPORTAÇÃO<small>Toque ou clique aqui</small></a>
-      <p class="url"><a href="https://davidseller.com.br/calculadora-importacao/">davidseller.com.br/calculadora-importacao</a></p>
+      <span class="btn">ABRIR A CALCULADORA DE IMPORTAÇÃO<small>Toque ou clique aqui</small></span>
+      <p class="url">davidseller.com.br/calculadora-importacao</p>
     </div>
     <div class="qr"><img src="qr-imp.png" alt=""><span>APONTE A CÂMERA</span></div>
-  </div>
+  </a>
   <p class="sec-title">Como usar em 4 passos</p>
   <div class="steps">
     <div class="step"><span class="n">1</span><p><b>Digite a compra em dólar</b><span>Valor total dos produtos, frete, seguro e a quantidade de unidades.</span></p></div>
@@ -137,13 +137,13 @@
     <h2 class="display">Calculadora de <span class="grad-g">Margem Shopee</span></h2>
     <p>Descubra quanto sobra de verdade em cada venda depois da comissão, da taxa fixa e do imposto. Ou deixe a calculadora achar o preço certo para a margem que você quer.</p>
   </div>
-  <div class="access">
+  <a class="access" href="https://davidseller.com.br/calculadora-shopee/">
     <div>
-      <a class="btn" href="https://davidseller.com.br/calculadora-shopee/">ABRIR A CALCULADORA SHOPEE<small>Toque ou clique aqui</small></a>
-      <p class="url"><a href="https://davidseller.com.br/calculadora-shopee/">davidseller.com.br/calculadora-shopee</a></p>
+      <span class="btn">ABRIR A CALCULADORA SHOPEE<small>Toque ou clique aqui</small></span>
+      <p class="url">davidseller.com.br/calculadora-shopee</p>
     </div>
     <div class="qr"><img src="qr-shopee.png" alt=""><span>APONTE A CÂMERA</span></div>
-  </div>
+  </a>
   <p class="sec-title">Como usar em 4 passos</p>
   <div class="steps">
     <div class="step"><span class="n">1</span><p><b>Escolha o modo</b><span>"Simular margem" se você já tem o preço, ou "Descobrir preço ideal" para a margem que você quer.</span></p></div>
