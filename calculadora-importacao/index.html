@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora de Importação | David Saes</title>
+<meta name="description" content="Calcule o custo real da sua importação: Imposto de Importação, ICMS por dentro, IOF e custo por unidade, com as regras de 2026 para todos os estados. Grátis.">
+<meta name="theme-color" content="#070d17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calculadora de Importação 2026">
+<meta property="og:description" content="Imposto de Importação, ICMS, IOF e custo por unidade em segundos. Presente grátis do David Saes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d17'/%3E%3Cpath d='M32 12l18 10v20L32 52 14 42V22z' fill='none' stroke='%236fd3e6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M14 22l18 10 18-10M32 32v20' fill='none' stroke='%236fd3e6' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/calculadora-importacao/calc.css">
+</head>
+<body data-estado="vazio">
+
+  <!-- ícones (desenhados uma vez, usados com <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S9 7 12 7zm0 0c2-4 6-4 6-1.5S15 7 12 7z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5 13 11V5a1.5 1.5 0 0 0-3 0v6l-8 4.5V18l8-2.5V20l-2 1.5V23l3.5-1 3.5 1v-1.5L13 20v-4.5l8 2.5z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="aurora a1"></div><div class="aurora a2"></div>
+    <div id="bg-halo"></div>
+    <canvas id="bg3d"></canvas>
+    <div class="veil"></div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- TOPO: título + caixa 3D com etiqueta que mostra o custo ao vivo -->
+    <header class="hero">
+      <div class="hero-text">
+        <a class="back" href="/">← Central de Links</a>
+        <span class="kicker"><i class="dot"></i>Regras de <span data-vigencia></span></span>
+        <h1>Calculadora de <em>Importação</em></h1>
+        <p class="lead">Descubra quanto a sua importação custa de verdade, já com Imposto de Importação, ICMS e IOF. E quanto sai cada unidade quando chega na sua mão.</p>
+        <span class="gift"><svg class="ic"><use href="#i-gift"/></svg>Presente para você: grátis, sem cadastro</span>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="plane"><svg><use href="#i-plane"/></svg></div>
+        <div class="box3d">
+          <div class="bf front"><span class="stamp">CHINA → BRASIL<b>FRÁGIL</b></span></div>
+          <div class="bf back"></div>
+          <div class="bf right"><span class="arrows">↑↑</span></div>
+          <div class="bf left"></div>
+          <div class="bf top"></div>
+          <div class="bf bottom"></div>
+        </div>
+        <div class="tag">
+          <span class="t-top">CUSTO POR UNIDADE</span>
+          <span class="t-num" id="tag-num">R$ 0,00</span>
+          <span class="t-sub" id="tag-sub">DIGITE OS VALORES</span>
+        </div>
+        <div class="floor"></div>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <!-- ENTRADAS -->
+      <form class="panel tilt" id="form" novalidate autocomplete="off">
+        <fieldset>
+          <legend><span class="n">1</span>Sua compra (em dólar)</legend>
+          <label class="field" for="produto">
+            <span class="lbl"><svg class="ic"><use href="#i-box"/></svg>Valor dos produtos</span>
+            <span class="input"><i>US$</i><input id="produto" inputmode="decimal" placeholder="0,00"></span>
+            <span class="hint">Valor total do pedido, somando todas as unidades.</span>
+          </label>
+          <div class="row2">
+            <label class="field" for="frete">
+              <span class="lbl"><svg class="ic"><use href="#i-truck"/></svg>Frete</span>
+              <span class="input"><i>US$</i><input id="frete" inputmode="decimal" placeholder="0,00"></span>
+            </label>
+            <label class="field" for="seguro">
+              <span class="lbl"><svg class="ic"><use href="#i-shield"/></svg>Seguro</span>
+              <span class="input"><i>US$</i><input id="seguro" inputmode="decimal" placeholder="0,00"></span>
+            </label>
+          </div>
+          <label class="field" for="qtd">
+            <span class="lbl"><svg class="ic"><use href="#i-stack"/></svg>Quantidade de unidades</span>
+            <span class="input"><input id="qtd" inputmode="numeric" value="1"><i>un.</i></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span>Câmbio e destino</legend>
+          <label class="field" for="cotacao">
+            <span class="lbl"><svg class="ic"><use href="#i-dollar"/></svg>Cotação do dólar</span>
+            <span class="input"><i>R$</i><input id="cotacao" inputmode="decimal" placeholder="5,40"><button type="button" class="mini-btn" id="buscar-cotacao">Usar a de hoje</button></span>
+            <span class="hint" id="cotacao-info">Use a cotação do dia da compra (ou a do cartão).</span>
+          </label>
+          <div class="row2">
+            <label class="field" for="uf">
+              <span class="lbl"><svg class="ic"><use href="#i-pin"/></svg>Estado</span>
+              <span class="input select"><select id="uf"></select></span>
+            </label>
+            <label class="field" for="icms">
+              <span class="lbl"><svg class="ic"><use href="#i-pct"/></svg>ICMS</span>
+              <span class="input"><input id="icms" inputmode="decimal"><i>%</i></span>
+            </label>
+          </div>
+          <span class="hint">O ICMS é preenchido pelo estado. Se o seu for diferente, é só trocar.</span>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span>Como você compra</legend>
+          <label class="switch">
+            <input type="checkbox" id="remessa" checked>
+            <span class="txt"><b>Loja do Remessa Conforme</b><small>AliExpress, Shein, Shopee internacional e outras certificadas</small></span>
+            <span class="tog" aria-hidden="true"></span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="iof" checked>
+            <span class="txt"><b>Pagando com cartão internacional</b><small>Cobra IOF de 3,5% sobre o valor em reais</small></span>
+            <span class="tog" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="ghost" id="limpar">Limpar valores</button>
+      </form>
+
+      <!-- RESULTADO -->
+      <section class="panel result tilt" aria-live="polite" aria-labelledby="res-title">
+        <h2 id="res-title" class="sr-only">Resultado</h2>
+        <div class="res-head">
+          <div>
+            <span class="lbl">Custo total da importação</span>
+            <span class="big" id="r-total">R$ 0,00</span>
+          </div>
+          <span class="status" id="status">Preencha os valores</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi main"><span class="lbl">Custo por unidade, já no Brasil</span><b id="r-unit">R$ 0,00</b></div>
+          <div class="kpi"><span class="lbl">Total de impostos</span><b id="r-impostos">R$ 0,00</b></div>
+          <div class="kpi"><span class="lbl">Impostos sobre a compra</span><b id="r-peso">0%</b></div>
+        </div>
+
+        <div class="dist">
+          <span class="lbl" style="color:var(--muted)">Para onde vai o seu dinheiro</span>
+          <div class="barra" id="barra"></div>
+          <ul class="legend">
+            <li class="c1"><i></i>Compra + frete</li><li class="c2"><i></i>Imp. de Importação</li><li class="c3"><i></i>ICMS</li><li class="c4"><i></i>IOF</li>
+          </ul>
+        </div>
+
+        <ul class="detalhe" id="detalhe"></ul>
+
+        <div class="dicas" id="dicas-box" hidden>
+          <span class="lbl">Dicas para esta compra</span>
+          <ul id="dicas"></ul>
+        </div>
+
+        <a class="cta" href="/primeira-importacao">Quero importar direto da fábrica →</a>
+      </section>
+    </div>
+
+    <!-- REGRAS USADAS -->
+    <details class="panel taxas">
+      <summary>Regras usadas no cálculo <small>atualizadas em <span data-vigencia></span></small></summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situação</th><th>Imposto de Importação</th><th>ICMS</th></tr></thead>
+          <tbody>
+            <tr><td>Remessa Conforme, até US$ 50</td><td>20%</td><td>Alíquota do estado, por dentro</td></tr>
+            <tr><td>Remessa Conforme, de US$ 50,01 a US$ 3.000</td><td>60% com desconto de US$ 20</td><td>Alíquota do estado, por dentro</td></tr>
+            <tr><td>Fora do Remessa Conforme</td><td>60% sobre tudo</td><td>Alíquota do estado, por dentro</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="notas">
+        <li>Valor aduaneiro = produtos + frete + seguro, convertido pela cotação informada.</li>
+        <li>ICMS "por dentro": (valor aduaneiro + Imposto de Importação) ÷ (1 − alíquota) × alíquota.</li>
+        <li>IOF de 3,5% sobre o total pago em reais, quando a compra é feita com cartão internacional.</li>
+      </ul>
+    </details>
+
+    <footer class="foot">
+      <p>Valores estimados com base nas regras públicas da Receita Federal e dos estados. Confira sempre no momento da compra.</p>
+      <p>© <span id="ano"></span> David Saes · <a href="/">Central de Links</a></p>
+    </footer>
+  </main>
+
+  <!-- barra fixa no celular: resultado sempre à vista -->
+  <a class="mini" id="mini" href="#res-title">
+    <span><small>Custo por unidade</small><b id="mini-unit">R$ 0,00</b></span>
+    <span><small>Total</small><b id="mini-total">R$ 0,00</b></span>
+    <span class="mini-go">Ver detalhes</span>
+  </a>
+
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  <script src="/calculadora-importacao/calc.js"></script>
+  <script src="/links/assets/js/bg3d.js" defer></script>
+</body>
+</html>
