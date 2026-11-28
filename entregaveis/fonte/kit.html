@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kit Calculadoras do Importador | David Saes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --bg:#070d17; --fg:#eaf1fa; --muted:#9db0c8; --line:rgba(160,196,240,.18); --accent:#4f8fdc; --accent-2:#6fd3e6; --emerald:#2fd08a; --gold:#e8a94f; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, sans-serif; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 18mm 16mm; page-break-after: always; display: flex; flex-direction: column; gap: 7mm;
+    background: radial-gradient(90mm 90mm at 0% 0%, rgba(79,143,220,.28), transparent 70%), radial-gradient(110mm 110mm at 100% 100%, rgba(111,211,230,.16), transparent 70%), var(--bg); }
+  .page.green { background: radial-gradient(90mm 90mm at 0% 0%, rgba(47,208,138,.22), transparent 70%), radial-gradient(110mm 110mm at 100% 100%, rgba(79,143,220,.18), transparent 70%), var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3, p { margin: 0; }
+  .display { font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+  .grad { color: var(--accent-2); }
+  .grad-g { color: var(--emerald); }
+  .kicker { align-self: flex-start; font-size: 8.5pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 2mm 4mm; border-radius: 99px; color: var(--accent-2); background: rgba(111,211,230,.12); border: 1px solid rgba(111,211,230,.4); }
+  .green .kicker { color: var(--emerald); background: rgba(47,208,138,.12); border-color: rgba(47,208,138,.4); }
+  .muted { color: var(--muted); }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+  .panel { border-radius: 5mm; padding: 6mm; background: linear-gradient(160deg, rgba(22,40,62,.85), rgba(10,20,34,.9)); border: 1px solid var(--line); box-shadow: 0 6mm 14mm rgba(0,0,0,.45); }
+
+  /* capa */
+  .cover { justify-content: center; gap: 9mm; }
+  .cover h1 { font-size: 46pt; }
+  .cover .lead { font-size: 13pt; color: var(--muted); max-width: 140mm; line-height: 1.5; }
+  .cover-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+  .cc { border-radius: 5mm; padding: 7mm 6mm; display: flex; flex-direction: column; gap: 3mm; background: linear-gradient(160deg, rgba(22,40,62,.9), rgba(10,20,34,.9)); border: 1px solid var(--line); box-shadow: 0 6mm 14mm rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); }
+  .cc .ic { width: 15mm; height: 15mm; border-radius: 4mm; display: grid; place-items: center; box-shadow: 0 1.2mm 0 rgba(0,0,0,.35), 0 4mm 10mm rgba(0,0,0,.35); }
+  .cc .ic svg { width: 8mm; height: 8mm; fill: none; stroke: #04202c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cc h3 { font-family: Archivo, sans-serif; font-size: 15pt; font-weight: 800; }
+  .cc p { font-size: 10pt; color: var(--muted); line-height: 1.45; }
+  .gift { display: inline-flex; gap: 2.5mm; align-items: center; font-weight: 700; color: var(--gold); font-size: 11pt; }
+  .author { display: flex; align-items: center; gap: 4mm; margin-top: 6mm; }
+  .author .av { width: 14mm; height: 14mm; border-radius: 50%; border: 2px solid var(--accent-2); background: url(david.webp) center/cover; }
+  .author b { display: block; font-size: 11pt; } .author span { font-size: 9pt; color: var(--muted); }
+
+  /* páginas das calculadoras */
+  .head { display: flex; flex-direction: column; gap: 3mm; }
+  .head h2 { font-size: 30pt; }
+  .head p { font-size: 11pt; color: var(--muted); line-height: 1.5; max-width: 165mm; }
+  .access { display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; }
+  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; text-decoration: none; padding: 5mm; border-radius: 4mm; color: #04202c; font-weight: 800; font-size: 13pt; letter-spacing: .02em;
+    background: linear-gradient(100deg, var(--accent-2), var(--accent)); box-shadow: 0 1.6mm 0 #1b4f80, 0 5mm 12mm rgba(79,143,220,.4); }
+  .green .btn { background: linear-gradient(100deg, var(--emerald), #6fe3b4); box-shadow: 0 1.6mm 0 #116845, 0 5mm 12mm rgba(47,208,138,.35); }
+  .btn small { font-size: 8.5pt; font-weight: 600; opacity: .8; letter-spacing: 0; }
+  .url { font-size: 9pt; color: var(--muted); margin-top: 2mm; text-align: center; }
+  .url a { color: var(--accent-2); }
+  .green .url a { color: var(--emerald); }
+  .qr { background: #fff; border-radius: 3mm; padding: 2mm; text-align: center; }
+  .qr img { width: 100%; display: block; }
+  .qr span { font-size: 7pt; font-weight: 700; color: #070d17; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; }
+  .step { display: flex; gap: 3mm; align-items: flex-start; font-size: 9.8pt; line-height: 1.45; }
+  .step .n { flex: none; width: 7mm; height: 7mm; border-radius: 2mm; display: grid; place-items: center; font-size: 9pt; font-weight: 800; color: #04202c; background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 .8mm 0 #1b4f80; }
+  .green .step .n { background: var(--emerald); box-shadow: 0 .8mm 0 #116845; }
+  .step b { display: block; font-size: 10.5pt; }
+  .step span { color: var(--muted); }
+  .shot { border-radius: 4mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6mm 16mm rgba(0,0,0,.55); }
+  .shot img { width: 100%; display: block; }
+  .cap { font-size: 8.5pt; color: var(--muted); margin-top: -4mm; }
+  .sec-title { font-family: Archivo, sans-serif; font-weight: 800; font-size: 13pt; }
+
+  /* página final */
+  .flow { display: grid; grid-template-columns: 1fr 10mm 1fr; align-items: center; gap: 3mm; }
+  .flow .arrow { text-align: center; font-size: 20pt; color: var(--gold); }
+  .flow .panel h3 { font-family: Archivo, sans-serif; font-size: 13pt; margin-bottom: 2mm; }
+  .flow .panel p { font-size: 9.8pt; color: var(--muted); line-height: 1.45; }
+  .tips { display: flex; flex-direction: column; gap: 4mm; }
+  .tip { display: flex; gap: 4mm; align-items: flex-start; font-size: 10.2pt; line-height: 1.5; }
+  .tip i { flex: none; font-style: normal; width: 9mm; height: 9mm; border-radius: 3mm; display: grid; place-items: center; font-size: 13pt; background: rgba(232,169,79,.14); border: 1px solid rgba(232,169,79,.4); }
+  .tip span { color: var(--muted); }
+  .cta-box { border-radius: 5mm; padding: 7mm; display: flex; flex-direction: column; gap: 3mm; background: linear-gradient(135deg, rgba(232,169,79,.18), rgba(10,20,34,.9)); border: 1px solid rgba(232,169,79,.45); }
+  .cta-box h3 { font-family: Archivo, sans-serif; font-size: 16pt; }
+  .cta-box p { font-size: 10pt; color: var(--muted); line-height: 1.5; }
+  .cta-box a { color: var(--gold); font-weight: 800; text-decoration: none; }
+  .warn { font-size: 8.2pt; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="page cover">
+  <span class="kicker">Bônus exclusivo · 2026</span>
+  <h1 class="display">Kit<br><span class="grad">Calculadoras</span><br>do Importador</h1>
+  <p class="lead">Duas ferramentas para você saber o custo real de cada produto importado e quanto sobra de verdade em cada venda na Shopee. Funcionam no celular e no computador, sem instalar nada.</p>
+  <div class="cover-cards">
+    <div class="cc">
+      <div class="ic" style="background:linear-gradient(135deg,#6fd3e6,#4f8fdc)"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
+      <h3>Calculadora de Importação</h3>
+      <p>Imposto de Importação, ICMS e IOF calculados na hora, e o custo de cada unidade já no Brasil.</p>
+    </div>
+    <div class="cc">
+      <div class="ic" style="background:linear-gradient(135deg,#6fe3b4,#2fd08a)"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></div>
+      <h3>Calculadora de Margem Shopee</h3>
+      <p>Comissão, taxa fixa e imposto descontados: veja o lucro real e o preço ideal de venda.</p>
+    </div>
+  </div>
+  <span class="gift">🎁 Acesso vitalício e gratuito, direto pelo link</span>
+  <div class="author"><div class="av"></div><div><b>David Saes</b><span>Importação &amp; E-commerce · +100 mil pedidos enviados</span></div></div>
+  <div class="foot"><span>davidseller.com.br</span><span>Primeira Importação Lucrativa</span></div>
+</section>
+
+<!-- IMPORTAÇÃO -->
+<section class="page">
+  <div class="head">
+    <span class="kicker">Ferramenta 1</span>
+    <h2 class="display">Calculadora de <span class="grad">Importação</span></h2>
+    <p>Antes de fechar o pedido, descubra quanto ele vai custar de verdade quando chegar na sua mão, com todos os impostos, para todos os estados do Brasil.</p>
+  </div>
+  <div class="access">
+    <div>
+      <a class="btn" href="https://davidseller.com.br/calculadora-importacao/">ABRIR A CALCULADORA DE IMPORTAÇÃO<small>Toque ou clique aqui</small></a>
+      <p class="url"><a href="https://davidseller.com.br/calculadora-importacao/">davidseller.com.br/calculadora-importacao</a></p>
+    </div>
+    <div class="qr"><img src="qr-imp.png" alt=""><span>APONTE A CÂMERA</span></div>
+  </div>
+  <p class="sec-title">Como usar em 4 passos</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p><b>Digite a compra em dólar</b><span>Valor total dos produtos, frete, seguro e a quantidade de unidades.</span></p></div>
+    <div class="step"><span class="n">2</span><p><b>Coloque a cotação e o estado</b><span>Toque em "Usar a de hoje" para puxar o dólar do dia. O ICMS vem pelo estado.</span></p></div>
+    <div class="step"><span class="n">3</span><p><b>Diga como você compra</b><span>Ligue "Remessa Conforme" para lojas certificadas e "Cartão" para somar o IOF.</span></p></div>
+    <div class="step"><span class="n">4</span><p><b>Leia o custo por unidade</b><span>Esse é o valor que você vai usar como custo na hora de vender.</span></p></div>
+  </div>
+  <div class="shot"><img src="importacao.jpg" alt=""></div>
+  <p class="cap">Exemplo: compra de US$ 135 (10 unidades) para São Paulo, no Remessa Conforme e no cartão.</p>
+  <div class="foot"><span>Kit Calculadoras do Importador</span><span>2</span></div>
+</section>
+
+<!-- SHOPEE -->
+<section class="page green">
+  <div class="head">
+    <span class="kicker">Ferramenta 2</span>
+    <h2 class="display">Calculadora de <span class="grad-g">Margem Shopee</span></h2>
+    <p>Descubra quanto sobra de verdade em cada venda depois da comissão, da taxa fixa e do imposto. Ou deixe a calculadora achar o preço certo para a margem que você quer.</p>
+  </div>
+  <div class="access">
+    <div>
+      <a class="btn" href="https://davidseller.com.br/calculadora-shopee/">ABRIR A CALCULADORA SHOPEE<small>Toque ou clique aqui</small></a>
+      <p class="url"><a href="https://davidseller.com.br/calculadora-shopee/">davidseller.com.br/calculadora-shopee</a></p>
+    </div>
+    <div class="qr"><img src="qr-shopee.png" alt=""><span>APONTE A CÂMERA</span></div>
+  </div>
+  <p class="sec-title">Como usar em 4 passos</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><p><b>Escolha o modo</b><span>"Simular margem" se você já tem o preço, ou "Descobrir preço ideal" para a margem que você quer.</span></p></div>
+    <div class="step"><span class="n">2</span><p><b>Coloque os custos</b><span>Custo do produto (use o custo por unidade da Calculadora de Importação) e a embalagem.</span></p></div>
+    <div class="step"><span class="n">3</span><p><b>Informe conta e imposto</b><span>CNPJ ou CPF, e o seu enquadramento: MEI, Simples Nacional ou outro.</span></p></div>
+    <div class="step"><span class="n">4</span><p><b>Veja o lucro e as dicas</b><span>Lucro por venda, margem, retorno sobre o custo e dicas para ganhar mais.</span></p></div>
+  </div>
+  <div class="shot"><img src="shopee.jpg" alt=""></div>
+  <p class="cap">Exemplo: produto vendido a R$ 79,90, com custo de R$ 22,00 e R$ 1,50 de embalagem.</p>
+  <div class="foot"><span>Kit Calculadoras do Importador</span><span>3</span></div>
+</section>
+
+<!-- JUNTANDO AS DUAS -->
+<section class="page">
+  <div class="head">
+    <span class="kicker">O método</span>
+    <h2 class="display">Use as duas <span class="grad">juntas</span></h2>
+    <p>A conta certa de um produto importado tem duas metades: quanto ele custa para chegar e quanto sobra quando vende. Uma calculadora alimenta a outra.</p>
+  </div>
+  <div class="flow">
+    <div class="panel"><h3>1. Importação</h3><p>Simule o pedido e anote o <b style="color:var(--fg)">custo por unidade, já no Brasil</b>.</p></div>
+    <div class="arrow">→</div>
+    <div class="panel"><h3>2. Shopee</h3><p>Cole esse valor em <b style="color:var(--fg)">"Custo do produto"</b> e descubra a margem ou o preço ideal.</p></div>
+  </div>
+  <p class="sec-title">Dicas para tirar o máximo</p>
+  <div class="tips">
+    <div class="tip"><i>📲</i><p><b>Salve no celular como app.</b> <span>Abra o link, toque em "Compartilhar" (iPhone) ou nos três pontinhos (Android) e escolha "Adicionar à tela inicial".</span></p></div>
+    <div class="tip"><i>🧮</i><p><b>Simule antes de comprar.</b> <span>Teste quantidades diferentes: às vezes dividir em pedidos de até US$ 50 derruba o imposto de 60% para 20%.</span></p></div>
+    <div class="tip"><i>🎯</i><p><b>Mire em margem acima de 20%.</b> <span>Abaixo de 10% qualquer devolução ou anúncio pago come o seu lucro.</span></p></div>
+    <div class="tip"><i>🔄</i><p><b>Sempre atualizadas.</b> <span>Quando a Shopee ou a Receita mudam as regras, eu atualizo as calculadoras. O link continua o mesmo.</span></p></div>
+  </div>
+  <div class="cta-box">
+    <h3>Quer todos os links em um só lugar?</h3>
+    <p>Na minha Central de Links você encontra as duas calculadoras, conteúdos gratuitos e o caminho para a sua primeira importação lucrativa: <a href="https://davidseller.com.br/">davidseller.com.br</a></p>
+  </div>
+  <p class="warn">As calculadoras trazem valores estimados com base nas regras públicas da Receita Federal, dos estados e da Shopee vigentes em 2026. Confira sempre no momento da compra e fale com o seu contador para questões fiscais.</p>
+  <div class="foot"><span>Kit Calculadoras do Importador</span><span>4</span></div>
+</section>
+
+</body>
+</html>
