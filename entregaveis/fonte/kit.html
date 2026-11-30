@@ -43,7 +43,7 @@
   .head h2 { font-size: 30pt; }
   .head p { font-size: 11pt; color: var(--muted); line-height: 1.5; max-width: 165mm; }
   .access { text-decoration: none; color: inherit; display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; align-items: center; }
-  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; text-decoration: none; padding: 5mm; border-radius: 4mm; color: #04202c; font-weight: 800; font-size: 13pt; letter-spacing: .02em;
+  .btn { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; text-decoration: none; padding: 5mm; border-radius: 4mm; color: #04202c; font-weight: 800; font-size: 13pt; letter-spacing: .02em;
     background: linear-gradient(100deg, var(--accent-2), var(--accent)); box-shadow: 0 1.6mm 0 #1b4f80, 0 5mm 12mm rgba(79,143,220,.4); }
   .green .btn { background: linear-gradient(100deg, var(--emerald), #6fe3b4); box-shadow: 0 1.6mm 0 #116845, 0 5mm 12mm rgba(47,208,138,.35); }
   .btn small { font-size: 8.5pt; font-weight: 600; opacity: .8; letter-spacing: 0; }
@@ -90,8 +90,8 @@
   <div class="cover-cards">
     <div class="cc">
       <div class="ic" style="background:linear-gradient(135deg,#6fd3e6,#4f8fdc)"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
-      <h3>Calculadora de Importação</h3>
-      <p>Imposto de Importação, ICMS e IOF calculados na hora, e o custo de cada unidade já no Brasil.</p>
+      <h3>Calculadora de Importação Simplificada</h3>
+      <p>Imposto de Importação e ICMS calculados na hora, e o custo de cada unidade já no Brasil.</p>
     </div>
     <div class="cc">
       <div class="ic" style="background:linear-gradient(135deg,#6fe3b4,#2fd08a)"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></div>
@@ -108,25 +108,25 @@
 <section class="page">
   <div class="head">
     <span class="kicker">Ferramenta 1</span>
-    <h2 class="display">Calculadora de <span class="grad">Importação</span></h2>
+    <h2 class="display">Calculadora de <span class="grad">Importação Simplificada</span></h2>
     <p>Antes de fechar o pedido, descubra quanto ele vai custar de verdade quando chegar na sua mão, com todos os impostos, para todos os estados do Brasil.</p>
   </div>
   <a class="access" href="https://davidseller.com.br/calculadora-importacao/">
     <div>
-      <span class="btn">ABRIR A CALCULADORA DE IMPORTAÇÃO<small>Toque ou clique aqui</small></span>
+      <span class="btn">ABRIR A CALCULADORA DE IMPORTAÇÃO<small>Importação Simplificada · toque ou clique aqui</small></span>
       <p class="url">davidseller.com.br/calculadora-importacao</p>
     </div>
     <div class="qr"><img src="qr-imp.png" alt=""><span>APONTE A CÂMERA</span></div>
   </a>
   <p class="sec-title">Como usar em 4 passos</p>
   <div class="steps">
-    <div class="step"><span class="n">1</span><p><b>Digite a compra em dólar</b><span>Valor total dos produtos, frete, seguro e a quantidade de unidades.</span></p></div>
-    <div class="step"><span class="n">2</span><p><b>Coloque a cotação e o estado</b><span>Toque em "Usar a de hoje" para puxar o dólar do dia. O ICMS vem pelo estado.</span></p></div>
-    <div class="step"><span class="n">3</span><p><b>Diga como você compra</b><span>Ligue "Remessa Conforme" para lojas certificadas e "Cartão" para somar o IOF.</span></p></div>
+    <div class="step"><span class="n">1</span><p><b>Digite a compra em dólar</b><span>Valor total dos produtos e o frete (o seguro já vem embutido no frete).</span></p></div>
+    <div class="step"><span class="n">2</span><p><b>Informe a quantidade</b><span>Quantas unidades vêm no pedido, para a calculadora dividir o custo.</span></p></div>
+    <div class="step"><span class="n">3</span><p><b>Coloque a cotação e o estado</b><span>Toque em "Usar a de hoje" para puxar o dólar do dia. O ICMS vem pelo estado.</span></p></div>
     <div class="step"><span class="n">4</span><p><b>Leia o custo por unidade</b><span>Esse é o valor que você vai usar como custo na hora de vender.</span></p></div>
   </div>
   <div class="shot"><img src="importacao.jpg" alt=""></div>
-  <p class="cap">Exemplo: compra de US$ 135 (10 unidades) para São Paulo, no Remessa Conforme e no cartão.</p>
+  <p class="cap">Exemplo: US$ 120 em produtos + US$ 15 de frete, 10 unidades, para São Paulo.</p>
   <div class="foot"><span>Kit Calculadoras do Importador</span><span>2</span></div>
 </section>
 
@@ -147,7 +147,7 @@
   <p class="sec-title">Como usar em 4 passos</p>
   <div class="steps">
     <div class="step"><span class="n">1</span><p><b>Escolha o modo</b><span>"Simular margem" se você já tem o preço, ou "Descobrir preço ideal" para a margem que você quer.</span></p></div>
-    <div class="step"><span class="n">2</span><p><b>Coloque os custos</b><span>Custo do produto (use o custo por unidade da Calculadora de Importação) e a embalagem.</span></p></div>
+    <div class="step"><span class="n">2</span><p><b>Coloque os custos</b><span>Custo do produto (use o custo por unidade da Calculadora de Importação Simplificada) e a embalagem.</span></p></div>
     <div class="step"><span class="n">3</span><p><b>Informe conta e imposto</b><span>CNPJ ou CPF, e o seu enquadramento: MEI, Simples Nacional ou outro.</span></p></div>
     <div class="step"><span class="n">4</span><p><b>Veja o lucro e as dicas</b><span>Lucro por venda, margem, retorno sobre o custo e dicas para ganhar mais.</span></p></div>
   </div>
@@ -171,7 +171,7 @@
   <p class="sec-title">Dicas para tirar o máximo</p>
   <div class="tips">
     <div class="tip"><i>📲</i><p><b>Salve no celular como app.</b> <span>Abra o link, toque em "Compartilhar" (iPhone) ou nos três pontinhos (Android) e escolha "Adicionar à tela inicial".</span></p></div>
-    <div class="tip"><i>🧮</i><p><b>Simule antes de comprar.</b> <span>Teste quantidades diferentes: às vezes dividir em pedidos de até US$ 50 derruba o imposto de 60% para 20%.</span></p></div>
+    <div class="tip"><i>🧮</i><p><b>Simule antes de comprar.</b> <span>Teste quantidades e fretes diferentes e veja quanto o custo por unidade cai quando o pedido cresce.</span></p></div>
     <div class="tip"><i>🎯</i><p><b>Mire em margem acima de 20%.</b> <span>Abaixo de 10% qualquer devolução ou anúncio pago come o seu lucro.</span></p></div>
     <div class="tip"><i>🔄</i><p><b>Sempre atualizadas.</b> <span>Quando a Shopee ou a Receita mudam as regras, eu atualizo as calculadoras. O link continua o mesmo.</span></p></div>
   </div>
